@@ -1,0 +1,144 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: peddler.v1
+  title: Peddler v1
+  description: API documentation for peddler.v1
+spec:
+  type: openapi
+  system: peddler-management-system
+  lifecycle: production
+  owner: project-peddler-engineering
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Peddler
+      version: '1.0'
+      description: Peddler APIs allow you to retrieve peddler entities (like 
+        companies, etc...).
+      contact: {}
+    servers:
+      - url: https://dev-service.peddle.com/peddler
+        description: Development
+    paths:
+      /v1/companies:
+        get:
+          summary: List all Companies
+          tags:
+            - Companies
+          responses:
+            '200':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/companies.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        - id: 1
+                          name: BigSolve
+                          status: active
+                        - id: 2
+                          name: Cloud Data Group
+                          status: active
+                        - id: 3
+                          name: DC Wiring
+                          status: active
+                        - id: 4
+                          name: FCR
+                          status: active
+                        - id: 5
+                          name: InfoCision
+                          status: active
+                        - id: 6
+                          name: InfoCision - Mexico
+                          status: active
+                        - id: 7
+                          name: Maruti Techlabs
+                          status: active
+                        - id: 8
+                          name: Nuvola Partners
+                          status: active
+                        - id: 9
+                          name: Peddle
+                          status: deactivated
+                        - id: 10
+                          name: Raw Materials
+                          status: active
+                        - id: 11
+                          name: TaskUs
+                          status: deactivated
+                        - id: 12
+                          name: Teleserv
+                          status: active
+                        - id: 13
+                          name: Tribe Consulting
+                          status: deactivated
+              headers: {}
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '500':
+              description: Internal Server Error
+            '502':
+              description: Bad Gateway
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          operationId: get-v1-companies
+          description: Retrieves the list of Companies in sorted order, default sort
+            is by name in ascending order.
+          parameters:
+            - schema:
+                type: string
+              in: header
+              name: Authorization
+              description: Bearer {Access Token}
+              required: true
+          security:
+            - 'oauth2':
+                - pdlr:companies:read
+    components:
+      schemas:
+        companies.v1:
+          title: Peddler Company
+          
+          type: object
+          description: Companies
+          properties:
+            id:
+              type: integer
+              description: Company ID.
+              minimum: 1
+            name:
+              type: string
+              description: Company name.
+              example: Peddle
+            status:
+              type: string
+              description: Company status.
+              enum:
+                - active
+                - deactivated
+          required:
+            - id
+            - name
+            - status
+      securitySchemes:
+        'oauth2':
+          type: oauth2
+          flows:
+            clientCredentials:
+              scopes:
+                pdlr:companies:read: Read Peddler company details.
+              tokenUrl: https://dev-auth.peddle.com/identity-provider/connect/token
+          description: "OAuth 2.0 bearer token. Refer 
+            [document](https://dev-backstage.peddle.com/catalog/default/api/identity-provider.v1/definition#/Token/post-connect-token)
+            for more details to generate an access token."
+    tags:
+      - name: Companies

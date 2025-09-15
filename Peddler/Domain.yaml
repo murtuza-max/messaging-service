@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: peddler
+  description: The APIs defined in this domain would help in performing different peddler operations.
+  title: Peddler - Internal
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+spec:
+  owner: project-peddler-engineering

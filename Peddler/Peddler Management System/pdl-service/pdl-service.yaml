@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: peddler-service
+  description: >
+    Service that handles peddler related operations.
+
+spec:
+  type: service
+  lifecycle: production
+  owner: project-peddler-engineering
+  system: peddler-management-system
+  providesApis:
+    - peddler.v1
+

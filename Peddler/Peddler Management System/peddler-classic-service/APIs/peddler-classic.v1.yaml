@@ -1,0 +1,532 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: peddler-classic.v1
+  title: Legacy Peddler v1
+  description: API documentation for peddler-classic.v1
+spec:
+  type: openapi
+  system: peddler-management-system
+  lifecycle: production
+  owner: project-peddler-engineering
+  definition: |
+    openapi: 3.0.0
+    
+    info:
+      title: Legacy Peddler
+      version: '1.0'
+      description: "Peddler APIs consist of endpoints to Get, Add, and Update the Department
+        and Title APIs. This legacy Peddler service is not implemented as per newly defined
+        guidelines.\n"
+      contact: {}
+    servers:
+      - url: http://int-dev-peddler-classic-service.peddle.com/peddler-classic-service
+    paths:
+      /api/v1/departments:
+        get:
+          summary: Get all Departments
+          tags:
+            - Departments
+          responses:
+            '200':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                        name:
+                          type: string
+                  examples:
+                    Sample response:
+                      value:
+                        - id: 1
+                          name: Buyer Network
+                        - id: 2
+                          name: Carrier Network
+                        - id: 3
+                          name: Carrier Operations
+            '400':
+              description: "\n| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: invalid_user_id
+                        message: Provided user id is not valid
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          operationId: get-v1-departments
+          description: Provides the list of all Departments.
+          parameters: []
+        parameters: []
+        post:
+          summary: Add a Department
+          operationId: post-v1-department
+          description: Adds a new Department in Peddle system.
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  title: department_request
+                  description: ''
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+                examples:
+                  Sample request:
+                    value:
+                      name: Auction Operations
+            description: "- **name**\n\n  Name of the Department to be added"
+          responses:
+            '201':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    title: department_response
+                    type: object
+                    x-examples: {}
+                    description: ''
+                    properties:
+                      id:
+                        type: number
+                      name:
+                        type: string
+                  examples:
+                    Sample response:
+                      value:
+                        id: 1
+                        name: Buyer Network
+            '400':
+              description: "| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|\n\
+                |invalid_request_parameters|One or more request parameters are not provided|\n\
+                |invalid_department|Provided department is not valid|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: invalid_department
+                        message: Provided department is not valid
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '409':
+              description: "| code | message |\n|------|---------|\n|department_already_exists|Provided
+                department already exists|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: department_already_exists
+                        message: Provided department already exists
+                application/xml:
+                  schema:
+                    type: object
+                    properties: {}
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          parameters: []
+          tags:
+            - Departments
+      /api/v1/departments/{id}:
+        parameters:
+          - schema:
+              type: integer
+            name: id
+            in: path
+            required: true
+            description: Id of the Department to be updated
+        put:
+          summary: Update a Department
+          operationId: put-v1-department
+          responses:
+            '200':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      id:
+                        type: number
+                      name:
+                        type: string
+                  examples:
+                    Sample response:
+                      value:
+                        id: 1
+                        name: Auction Operations
+            '400':
+              description: "| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|\n\
+                |invalid_request_parameters|One or more request parameters are not provided|\n\
+                |invalid_department|Provided department is not valid|\n|invalid_department_id|Provided
+                department ID is not valid|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: invalid_department
+                        message: Provided department is not valid
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '409':
+              description: "| code | message |\n|------|---------|\n|department_already_exists|Provided
+                department already exists|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: department_already_exists
+                        message: Provided department already exists
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          description: Updates the name of a specific Department.
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  title: department_request
+                  type: object
+                  description: ''
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+                examples:
+                  Sample request:
+                    value:
+                      name: Auction Operations
+            description: "- **name**\n\n  Name of the Department to be updated"
+          parameters: []
+          tags:
+            - Departments
+      /api/v1/titles:
+        get:
+          summary: Get all Titles
+          tags:
+            - Titles
+          responses:
+            '200':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    title: title_response
+                    type: array
+                    description: ''
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                        name:
+                          type: string
+                  examples:
+                    Sample response:
+                      value:
+                        - id: 1
+                          name: Accountant
+                        - id: 2
+                          name: Account Manager
+                        - id: 3
+                          name: Business Development Manager
+            '400':
+              description: "| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: invalid_user_id
+                        message: Provided user id is not valid
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          operationId: get-v1-titles
+          parameters: []
+          description: Provides the list of all Titles.
+        post:
+          summary: Add a Title
+          operationId: post-v1-title
+          responses:
+            '201':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    title: title_response
+                    description: ''
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                  examples:
+                    Sample response:
+                      value:
+                        id: 1
+                        name: Accountant
+            '400':
+              description: "| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|\n\
+                |invalid_request_parameters|One or more request parameters are not provided|\n\
+                |invalid_title|Provided title is not valid|"
+              content:
+                application/json:
+                  schema:
+                    title: error_response
+                    type: object
+                    description: Generic error response schema model
+                    properties:
+                      error:
+                        type: object
+                        properties:
+                          code:
+                            type: string
+                            enum:
+                              - invalid_department
+                              - invalid_title
+                              - unauthorize_access
+                              - internal_server_error
+                              - department_already_exists
+                              - title_already_exists
+                          message:
+                            type: string
+                          data:
+                            type: object
+                  examples:
+                    Sample response:
+                      value:
+                        code: invalid_title
+                        message: Provided title is not valid
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '409':
+              description: "| code | message |\n|------|---------|\n|title_already_exists|Provided
+                title already exists|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: title_already_exists
+                        message: Provided title already exists
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          description: Adds a new Title in Peddle system.
+          parameters: []
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  title: title_request
+                  type: object
+                  description: ''
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+                examples:
+                  Sample request:
+                    value:
+                      name: Account Manager
+            description: "- **name**\n\n  Name of the Title to be added"
+          tags:
+            - Titles
+        parameters: []
+      /api/v1/titles/{id}:
+        parameters:
+          - schema:
+              type: integer
+            name: id
+            in: path
+            required: true
+            description: Id of the Title to be updated
+        put:
+          summary: Update a Title
+          operationId: put-v1-title
+          responses:
+            '200':
+              description: ' '
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      id:
+                        type: number
+                      name:
+                        type: string
+                  examples:
+                    Sample response:
+                      value:
+                        id: 2
+                        name: Account Manager
+            '400':
+              description: "| code | message |\n|------|---------|\n|invalid_user_type_id|Provided
+                user type ID is not valid|\n|invalid_user_id|Provided user ID is not valid|\n\
+                |invalid_request_parameters|One or more request parameters are not provided|\n\
+                |invalid_title|Provided title is not valid|\n|invalid_title_id|Provided
+                title ID is not valid|"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: title_already_exists
+                        message: Provided title already exists
+            '401':
+              description: Unauthorized
+            '403':
+              description: Forbidden
+            '404':
+              description: Not Found
+            '409':
+              description: "| code | message |\n|------|---------|\n|title_already_exists|Provided
+                title already exists|\n"
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/error.v1'
+                  examples:
+                    Sample response:
+                      value:
+                        code: title_already_exists
+                        message: Provided title already exists
+            '429':
+              description: Too Many Requests
+            '500':
+              description: Internal Server Error
+            '503':
+              description: Service Unavailable
+            '504':
+              description: Gateway Timeout
+          description: Updates the name of a specific Title.
+          parameters: []
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  title: title_request
+                  type: object
+                  description: ''
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+                examples:
+                  Sample request:
+                    value:
+                      name: Account Manager
+            description: "- **name**\n\n  Name of the Title to be updated"
+          tags:
+            - Titles
+    components:
+      schemas:
+        error.v1:
+          title: Error
+          type: object
+          description: ''
+          properties:
+            code:
+              type: string
+              description: Error code.
+            message:
+              type: string
+              description: Error message.
+            data:
+              type: object
+              description: Additional data related to the error.
+          required:
+            - code
+            - message
+      securitySchemes: {}

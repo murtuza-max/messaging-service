@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: peddler-management-system
+  description: Manage all the peddler related operations within the peddler domain.
+  title: Peddler Management System
+  
+spec:
+  owner: project-peddler-engineering
+  domain: peddler
